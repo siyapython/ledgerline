@@ -1,0 +1,31 @@
+python3 scripts/chaos_test.py --payments ${N:-2000} --concurrency ${C:-50}
+run 4ff56a1a: 10000 payments, concurrency 100, dup rate 0.3
+  created in 49.2s
+  resolving stuck payments, settling, refunding after settlement, reconciling...
+
+=== client-side traffic ===
+  client_retry     7409
+  http_200         5075
+  http_201         11441
+  http_402         1621
+  http_409         7136
+  http_500         265
+  http_503         8
+
+=== server state ===
+  payments by status: {'failed': 1481, 'refunded': 1525, 'canceled': 1215, 'settled': 7779}
+  processor charges:  12000
+  ledger total:       0 cents
+  platform balances:  {'platform:processor_receivable': -89275700, 'platform:bank_cash': 19841850800, 'platform:fee_revenue': 573058403}
+  resolver:           {'checked': 0, 'resolved': 0, 'failed': 0, 'still_unknown': 0}
+  settlement:         {'closed_at_processor': 6541, 'applied': 6541, 'skipped': 1276}
+  recon breaks:       {}
+
+=== verdict ===
+  [PASS] each key -> exactly one payment
+  [PASS] payments created == logical payments
+  [PASS] ledger sums to zero
+  [PASS] every journal entry balances
+  [PASS] reconciliation: zero breaks
+
+Total time 87.0s

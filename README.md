@@ -78,6 +78,26 @@ The script (standard library only) sends each payment with a unique idempotency 
 - the ledger sums to zero and every journal entry balances
 - reconciliation against the processor finds zero breaks
 
+## Results
+
+Chaos run on December 11, 2026, MacBook Air, Docker Desktop:
+
+| Metric | Value |
+|---|---|
+| Logical payments | 10,000 |
+| Concurrent clients | 100 |
+| Requests sent twice concurrently | ~30% |
+| Client retries (same idempotency key) | 7,409 |
+| Concurrent duplicates held off by the idempotency lock (HTTP 409) | 7,136 |
+| Simulated server crashes after charging (HTTP 500) | 265 |
+| Processor timeouts surfaced to clients (HTTP 503) | 8 |
+| Duplicate payments | 0 |
+| Ledger total | 0 cents |
+| Reconciliation breaks | 0 |
+| Throughput | ~200 payments/s (10,000 created in 49 s) |
+
+Full output: `results/chaos-10000.txt`.
+
 ## How it stays correct
 
 | Problem | What Ledgerline does | Where |
