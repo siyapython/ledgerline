@@ -1,0 +1,10 @@
+[project]
+name = "ledgerline"
+version = "0.1.0"
+description = "A small payments processor that stays correct under retries, timeouts and crashes."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

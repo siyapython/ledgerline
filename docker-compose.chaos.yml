@@ -1,0 +1,22 @@
+# Overlay that turns on failure injection:
+#   docker compose -f docker-compose.yml -f docker-compose.chaos.yml up -d --build
+x-chaos-env: &chaos-env
+  DATABASE_URL: postgresql://ledgerline:ledgerline@db:5432/ledgerline
+  WEBHOOK_URL: http://webhook-receiver:9000/webhooks
+  WEBHOOK_SECRET: whsec_dev_only_change_me
+  PROCESSOR_DECLINE_RATE: "0.03"
+  PROCESSOR_TIMEOUT_BEFORE_RATE: "0.05"
+  PROCESSOR_TIMEOUT_AFTER_RATE: "0.05"
+  PROCESSOR_LATENCY_MS: "40"
+  CRASH_RATE: "0.02"
+  IDEMPOTENCY_LOCK_TIMEOUT_S: "2"
+
+services:
+  api:
+    environment: *chaos-env
+  worker:
+    environment: *chaos-env
+  webhook-receiver:
+    environment:
+      WEBHOOK_SECRET: whsec_dev_only_change_me
+      RECEIVER_FAIL_RATE: "0.2"
