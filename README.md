@@ -1,5 +1,7 @@
 # Ledgerline
 
+[![tests](https://github.com/siyapython/ledgerline/actions/workflows/tests.yml/badge.svg)](https://github.com/siyapython/ledgerline/actions/workflows/tests.yml)
+
 A small payments processor that keeps its books correct while clients retry, the card processor times out, and the server crashes halfway through a request.
 
 It's built around the problems payments infrastructure teams actually deal with: **idempotent APIs**, a **double-entry ledger**, a **payment state machine**, **unknown outcomes**, the **transactional outbox**, **signed webhooks with retries**, **settlement** and **reconciliation**. A chaos test fires thousands of concurrent, duplicated, retried requests while failures are injected, then proves that no money was created, lost, or charged twice.
@@ -26,7 +28,7 @@ Requires Docker.
 
 ```bash
 make up          # Postgres, API on :8000, worker, a webhook receiver on :9000
-make test        # 38 tests, run against a real Postgres
+make test        # 38 tests against a real Postgres (also run in CI on every push)
 make logs        # watch webhooks arrive
 ```
 
@@ -163,6 +165,7 @@ db/schema.sql       tables + the database-level guarantees
 workers/            outbox delivery + resolver loop
 scripts/            chaos test, webhook receiver, break injector
 tests/              pytest suite (real Postgres)
+.github/workflows/  CI: runs the test suite on every push
 ```
 
 ## Deliberate simplifications
